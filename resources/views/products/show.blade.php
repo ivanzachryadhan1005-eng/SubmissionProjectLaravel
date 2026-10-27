@@ -1,0 +1,1 @@
+{{ "angka yang diambil\t: " . $data}}<br>

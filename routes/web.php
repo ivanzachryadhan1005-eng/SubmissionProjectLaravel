@@ -63,3 +63,9 @@ Route::get('/produk/{id}', [ProdukController::class, 'show'])->name('produk.show
 Route::resource('produk', ProdukController::class);
 
 Route::get('/profil', [MahasiswaController::class, 'profil'])->name('mahasiswa.profil');
+
+// Route::get('/products/{id}', function ($id) {
+//     return "Produk #" . $id;
+// });
+
+Route::get("/products/{id}", [ProdukController::class, "show"]);
