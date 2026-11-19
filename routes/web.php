@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\ProdukController;
 use Illuminate\Support\Facades\Route;
 
@@ -69,3 +71,13 @@ Route::get('/profil', [MahasiswaController::class, 'profil'])->name('mahasiswa.p
 // });
 
 Route::get("/products/{id}", [ProdukController::class, "show"]);
+
+Route::get('/jurusan', [JurusanController::class, 'index'])->name('jurusan.index');
+Route::get('/jurusan/create', [JurusanController::class, 'create'])->name('jurusan.create');
+Route::post('/jurusan/store', [JurusanController::class, 'store'])->name('jurusan.store');
+
+Route::get('/jurusan/{id}', [JurusanController::class, 'show'])->name("jurusan.show");
+
+Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakuliah.index');
+Route::get('/matakuliah/show/{id}', [MatakuliahController::class, 'show'])->name('matakuliah.show');
+Route::get('/matakuliah/{id}/edit', [MatakuliahController::class, 'edit'])->name('matakuliah.edit');
