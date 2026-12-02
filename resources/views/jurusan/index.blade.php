@@ -1,30 +1,3 @@
-{{-- <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Daftar Jurusan</h1>
-    <table border="1" cellpadding="6">
-    <tr><th>No</th><th>Kode</th><th>Nama Jurusan</th><th>Detail</th><th>Dibuat</th></tr>
-    @forelse ($jurusans as $j)
-    <tr>
-    <td>{{ $loop->iteration }}</td>
-    <td>{{ $j->kode }}</td>
-    <td>{{ $j->nama }}</td>
-    <td><a href="{{ url('/jurusan/'.$j->id) }}">Detail</a></td>
-    <td>{{ $j->created_at->format('d-m-Y H:i') }}</td>
-    </tr>
-    @empty
-    <tr><td colspan="4">Belum ada data.</td></tr>
-    @endforelse
-</table>
-</body>
-</html> --}}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,6 +21,10 @@
                 <th>NO</th>
                 <th>Kode</th>
                 <th>Nama jurusan</th>
+                <th>Jenjang</th>
+                <th>akreditasi</th>
+                <th>keterangan</th>
+                <th>Aksi</th>
             </tr>
         </thead>
 
@@ -57,6 +34,10 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $jurusan->kode }}</td>
                     <td>{{ $jurusan->nama }}</td>
+                    <td>{{ $jurusan->jenjang }}</td>
+                    <td>{{ $jurusan->akreditasi }}</td>
+                    <td>{{ $jurusan->keterangan }}</td>
+                    <td><a href="{{ route('jurusan.edit', $jurusan->id) }}">Ubah</a></td>
                 </tr>
             @empty
                 <tr>

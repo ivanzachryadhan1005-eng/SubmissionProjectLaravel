@@ -13,8 +13,8 @@
         @csrf
         <div>
             <label for="">Kode Jurusan</label>
-            <input type="text" name="code" value="{{ old('code') }}">
-            @error('code')
+            <input type="text" name="kode" value="{{ old('kode') }}">
+            @error('kode')
                 <p style="color: red">{{ $message }}</p>
             @enderror
         </div>
